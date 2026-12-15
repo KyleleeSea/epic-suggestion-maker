@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>An epic suggestion awaits you</title>
+<meta name="description" content="Someone made you a suggestion. They may have gone slightly over the top.">
+<meta property="og:title" content="An epic suggestion awaits you">
+<meta property="og:description" content="Someone made you a suggestion. They may have gone slightly over the top.">
+<meta property="og:type" content="website">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root { --accent: #ffffff; --bg: #000000; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
+  body { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; touch-action: none; }
+  #stage { position: fixed; inset: 0; overflow: hidden; }
+
+  #veil {
+    position: fixed; inset: 0; z-index: 50; display: grid; place-items: center;
+    background: var(--bg); transition: opacity 1.2s ease; pointer-events: none;
+  }
+  #veil.gone { opacity: 0; }
+  #veil .inner { display: grid; justify-items: center; gap: 22px; }
+  #veil .ring {
+    width: 54px; height: 54px; border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+    border-top-color: var(--accent); animation: spin 1.1s linear infinite;
+  }
+  #veil.failed .ring { display: none; }
+  #veil-text {
+    font: 500 11px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.42em; text-transform: uppercase; text-indent: 0.42em;
+    color: color-mix(in srgb, var(--accent) 80%, #fff); opacity: 0.85;
+    max-width: 80vw; text-align: center;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Shell-owned corner: templates keep the top-right clear. */
+  #make {
+    position: fixed; z-index: 60;
+    top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right));
+    padding: 10px 16px; border-radius: 999px;
+    font: 600 12px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+    color: #fff; background: rgba(10, 10, 14, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity 0.9s ease, transform 0.9s ease, background 0.2s ease;
+  }
+  #make.show { opacity: 1; transform: none; pointer-events: auto; }
+  #make:hover { background: rgba(255, 255, 255, 0.18); }
+  #make:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="veil"><div class="inner"><div class="ring"></div><div id="veil-text">Summoning</div></div></div>
+  <a id="make" href="./">Make your own &rarr;</a>
+  <script type="module" src="js/viewer.js"></script>
+</body>
+</html>

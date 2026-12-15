@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050507">
+<title>Over the Top Epic Suggestion Maker</title>
+<meta name="description" content="Turn any suggestion into an absurdly epic, interactive 3D experience and send it to your friends.">
+<meta property="og:title" content="Over the Top Epic Suggestion Maker">
+<meta property="og:description" content="Turn any suggestion into an absurdly epic, interactive 3D experience and send it to your friends.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body data-phase="pick">
+  <div id="stage-wrap" aria-hidden="true"></div>
+  <div id="shade" aria-hidden="true"></div>
+
+  <header class="brand">
+    <a href="./" class="wordmark" aria-label="Over the Top Epic Suggestion Maker, home">
+      <span class="wm-small">Over the top</span>
+      <span class="wm-big">Epic Suggestion Maker</span>
+    </a>
+    <ol class="steps" aria-label="Steps">
+      <li data-step="pick"><span>1</span>Pick a world</li>
+      <li data-step="write"><span>2</span>Write</li>
+      <li data-step="share"><span>3</span>Share</li>
+    </ol>
+  </header>
+
+  <button class="arrow arrow-prev" id="prev" aria-label="Previous world">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="arrow arrow-next" id="next" aria-label="Next world">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <main id="pick">
+    <div class="pick-text">
+      <p class="eyebrow">Choose your world <span id="t-count"></span></p>
+      <h1 id="t-name">&nbsp;</h1>
+      <p id="t-tag" class="tagline">&nbsp;</p>
+    </div>
+    <div class="pick-actions">
+      <div class="worlds" id="worlds" role="tablist" aria-label="Templates"></div>
+      <button class="cta" id="go">
+        <span>Write your suggestion</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <aside id="panel" aria-label="Editor" inert>
+    <div class="panel-head">
+      <button class="ghost" id="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>Worlds</span>
+      </button>
+      <div class="panel-world"><i></i><span id="p-name"></span></div>
+    </div>
+
+    <div class="panel-body" id="view-write">
+      <h2>Write your suggestion</h2>
+      <p class="lede" id="lede"></p>
+      <div id="fields"></div>
+      <div class="field field-from">
+        <label for="from"><span class="num">&mdash;</span><span class="lab">Signed</span></label>
+        <p class="hint">Optional. Your name, title, or alias of legend.</p>
+        <div class="input-wrap">
+          <input id="from" type="text" autocomplete="off" placeholder="Your name">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-body" id="view-share" hidden>
+      <h2>It is done.</h2>
+      <p class="lede">Your suggestion has been made unreasonably epic. Send this link and brace your friends.</p>
+      <label class="link-label" for="link">Share link</label>
+      <div class="link-box">
+        <input id="link" type="text" readonly>
+      </div>
+      <div class="share-actions">
+        <button class="cta" id="copy"><span>Copy link</span></button>
+        <button class="ghost wide" id="native-share" hidden><span>Share&hellip;</span></button>
+        <a class="ghost wide" id="watch" target="_blank" rel="noopener"><span>Watch it yourself</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <button class="ghost wide" id="edit"><span>Keep editing</span></button>
+      </div>
+      <p class="fineprint">Your words live entirely inside the link. Nothing is uploaded or stored anywhere.</p>
+    </div>
+
+    <div class="panel-foot" id="foot-write">
+      <button class="cta" id="create">
+        <span>Create share link</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/studio.js"></script>
+</body>
+</html>
